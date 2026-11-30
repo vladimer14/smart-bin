@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🗑️ Smart Bin</h1>
+    <div class="conn">
+      <span id="connDot" class="dot offline"></span>
+      <span id="connText">Offline (demo mode)</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="humidityCard">
+      <h2>Humidity</h2>
+      <div class="gauge">
+        <div class="gauge-value"><span id="humidityValue">--</span><small>%</small></div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="humidityBar"></div></div>
+      <p class="hint" id="humidityHint">Waiting for data…</p>
+    </section>
+
+    <section class="card" id="lidCard">
+      <h2>Lid</h2>
+      <div class="lid-state">
+        <div class="lid-icon" id="lidIcon">▭</div>
+        <div class="lid-text" id="lidText">Unknown</div>
+      </div>
+      <p class="hint" id="lidHint">Waiting for data…</p>
+    </section>
+
+    <section class="card" id="ultrasonicCard">
+      <h2>Ultrasonic (HC-SR04)</h2>
+      <div class="lid-state">
+        <div class="lid-icon" id="detectIcon">◎</div>
+        <div class="lid-text" id="detectText">Waiting…</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-value"><span id="distanceValue">--</span><small>cm</small></div>
+      </div>
+      <p class="hint" id="distanceHint">Object detection opens the lid automatically</p>
+    </section>
+
+    <section class="card" id="ownersCard">
+      <h2>Project Owners</h2>
+      <button id="ownersBtn" type="button" class="primary">Show owners</button>
+      <ul class="owners hidden" id="ownersList">
+        <li>Kyle Lintao</li>
+        <li>Julianne Jose</li>
+        <li>Alexandria Pimentel</li>
+        <li>Alex Diaz</li>
+      </ul>
+    </section>
+
+    <section class="card" id="manualCard">
+      <h2>Manual Lid Control</h2>
+      <div class="btn-row">
+        <button id="openLidBtn" type="button" class="primary">Open lid</button>
+        <button id="closeLidBtn" type="button" class="primary">Close lid</button>
+      </div>
+      <p class="hint" id="manualHint">Auto mode — lid follows the sensor</p>
+    </section>
+
+    <section class="card wide">
+      <h2>Humidity over time</h2>
+      <canvas id="chart" height="180"></canvas>
+    </section>
+
+    <section class="card wide">
+      <h2>Event log</h2>
+      <ul class="log" id="log"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>ESP32 &middot; <span id="lastUpdate">never</span></span>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
